@@ -47,6 +47,13 @@ sources:
     location: "arXiv:0908.4031"
     relationship: "background"
     note: "Survey of Pillai's conjecture, Hall's conjecture and their relation to the abc conjecture."
+  - title: "The Fermat–Catalan, weak Hall and Pillai conjectures as consequences of the abc conjecture"
+    type: "folklore"
+    relationship: "formalizes"
+    note: >-
+      The classical derivations: each conjecture follows by applying the abc conjecture at one fixed
+      ε to the equation in question. The surveys of Granville–Tucker and Waldschmidt, listed above,
+      describe these consequences. The Lean proofs take formal-conjectures' ABC.abc as the hypothesis.
   - title: "formal-conjectures: ABC.abc, FermatCatalanConjecture.fermat_catalan, Hall.weak_hall_conjecture, Catalan.pillais_conjecture"
     authors:
       - "The Formal Conjectures Authors"
