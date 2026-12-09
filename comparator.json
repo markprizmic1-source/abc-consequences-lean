@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["FermatCatalanConjecture.fermat_catalan.variants.of_abc", "Hall.weak_hall_conjecture.variants.of_abc", "Catalan.pillais_conjecture.variants.of_abc"],
+  "definition_names": ["ABC.radical", "FermatCatalanConjecture.FermatCatalanSet'", "FermatCatalanConjecture.FermatCatalanSet", "FermatCatalanConjecture.fermatCatalanConjecture", "Hall.HallIneq", "Hall.HallConjectureExp"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

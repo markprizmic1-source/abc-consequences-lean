@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Fermat–Catalan, weak Hall and Pillai conjectures from the abc conjecture"
+  description: >-
+    A Lean 4 proof that the abc conjecture, in the form stated in the formal-conjectures repository
+    (ABC.abc), implies three open problems recorded there: the Fermat–Catalan conjecture
+    (FermatCatalanConjecture.fermat_catalan), the weak Hall conjecture (Hall.weak_hall_conjecture)
+    and Pillai's conjecture (Catalan.pillais_conjecture). The abc conjecture is first turned into an
+    explicit inequality c <= K rad(abc)^(1+ε) for every coprime a + b = c, with K one more than the
+    largest c among the finitely many exceptions; each conjecture is then derived from that
+    inequality at a fixed ε (1/42 for Fermat–Catalan, 1/12 for Pillai, and ε/3 or less for Hall).
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11D61", "11J25", "03B35"]
+
+sources:
+  - title: "On the equations z^m = F(x, y) and Ax^p + By^q = Cz^r"
+    authors:
+      - "Henri Darmon"
+      - "Andrew Granville"
+    type: "article"
+    location: "Bulletin of the London Mathematical Society 27 (1995), pp. 513-543"
+    relationship: "background"
+    note: >-
+      States the Fermat–Catalan conjecture and proves finiteness for each fixed triple of exponents.
+      That the abc conjecture implies the Fermat–Catalan conjecture is classical.
+  - title: "It's as easy as abc"
+    authors:
+      - "Andrew Granville"
+      - "Thomas J. Tucker"
+    type: "article"
+    location: "Notices of the American Mathematical Society 49 (2002), no. 10, pp. 1224-1231"
+    relationship: "background"
+    note: "Survey of consequences of the abc conjecture."
+  - title: "Perfect powers: Pillai's works and their developments"
+    authors:
+      - "Michel Waldschmidt"
+    type: "article"
+    location: "arXiv:0908.4031"
+    relationship: "background"
+    note: "Survey of Pillai's conjecture, Hall's conjecture and their relation to the abc conjecture."
+  - title: "formal-conjectures: ABC.abc, FermatCatalanConjecture.fermat_catalan, Hall.weak_hall_conjecture, Catalan.pillais_conjecture"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/tree/bac2f2e7484f4ad64ce293add671dfa4774ba5ac/FormalConjectures/Wikipedia"
+    relationship: "other"
+    note: >-
+      The target statements. In each theorem the hypothesis is the statement of ABC.abc and the
+      conclusion is the statement of the corresponding formal-conjectures theorem, word for word;
+      ABC.radical and the Fermat–Catalan and Hall definitions are copied verbatim.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean"
+    relationship: "other"
+    note: >-
+      Earlier Lean v4.33.1 versions by the same author (directories fermat_catalan, weak_hall and
+      pillai), which derive the same conclusions from L. Alpöge's announced explicit abc inequality
+      (Lean statement released December 2026). The present entry assumes only the abc conjecture as
+      stated in formal-conjectures.
+
+status:
+  scope: >-
+    Formalized: the abc conjecture in the form of formal-conjectures' ABC.abc, taken as an explicit
+    hypothesis, implies the Fermat–Catalan conjecture, the weak Hall conjecture and Pillai's
+    conjecture, each in the form stated in formal-conjectures. Not formalized: the abc conjecture
+    itself.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent wrote the Lean code, compiled it with lake, and fixed errors, adapting earlier
+        proofs from L. Alpöge's explicit abc inequality to the formal-conjectures form of abc.
+      cost:
+        wall_time: "about 1 hour for this version"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for consequences of the abc conjecture recorded in formal-conjectures to
+        be formalized and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problems and approved publication. The AI agent wrote and checked all
+    Lean code. There was no line-by-line human review of the proofs; correctness rests on the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    None. The hypothesis of each theorem is the statement of formal-conjectures' ABC.abc, written
+    out, and the conclusions are the formal-conjectures statements word for word.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound for all
+    three Solution theorems. The statements were compared with formal-conjectures at commit
+    bac2f2e7484f4ad64ce293add671dfa4774ba5ac. No independent human mathematical review.
+
+alignment:
+  namespace: "FermatCatalanConjecture"
+  statements:
+    - source: "formal-conjectures ABC.abc implies FermatCatalanConjecture.fermat_catalan"
+      lean: "FermatCatalanConjecture.fermat_catalan.variants.of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies Hall.weak_hall_conjecture"
+      lean: "Hall.weak_hall_conjecture.variants.of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies Catalan.pillais_conjecture"
+      lean: "Catalan.pillais_conjecture.variants.of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+
+acknowledgements: >-
+  Mathlib; the formal-conjectures project for the statements.
